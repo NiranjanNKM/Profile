@@ -15,7 +15,7 @@ if os.getenv('DATABASE_URL'):
     if database['ENGINE'] != 'django.db.backends.postgresql':
         raise ValueError('DATABASE_URL must be PostgreSQL')
     if database['HOST'] not in ('localhost', '127.0.0.1'):
-        database['OPTIONS']['sslmode'] = 'verify-full'
+        database.setdefault('OPTIONS', {})['sslmode'] = 'verify-full'
         database['OPTIONS']['sslrootcert'] = 'system'
     DATABASES = {'default': database}
 else:
