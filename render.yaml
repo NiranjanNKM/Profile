@@ -4,12 +4,10 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r scout/requirements.txt
-    startCommand: cd scout && python manage.py migrate --noinput && gunicorn core.wsgi:application --no-control-socket --workers 2 --bind 0.0.0.0:$PORT
+    startCommand: sh scout/render-start.sh
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.14"
-      - key: DATABASE_URL
-        sync: false
       - key: SCOUT_SECRET
         generateValue: true
       - key: TRUST_PROXY
