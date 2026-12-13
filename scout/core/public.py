@@ -11,7 +11,11 @@ def application(environ, start_response):
         start_response('405 Method Not Allowed', [('Allow', 'GET, HEAD')])
         return []
     path = environ['PATH_INFO']
-    if path in {'/', '/jobs'}:
+    if path in {'/', '/login', '/login/'}:
+        start_response('302 Found', [('Location', 'https://niranjannkm.github.io/Profile/membership/'),
+                                     ('Cache-Control', 'no-store')])
+        return []
+    if path == '/jobs':
         start_response('302 Found', [('Location', '/jobs/')])
         return []
     filename = path.removeprefix('/jobs/') or 'index.html'

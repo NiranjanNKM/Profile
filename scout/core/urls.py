@@ -226,4 +226,4 @@ def asset(request,filename):
     if filename not in ['city.svg','main.css','pulse.js']:raise Http404()
     return FileResponse(open(settings.BASE/'assets'/filename,'rb'))
 
-urlpatterns=[path('pulse/',pulse),path('',login),path('logout/',logout),path('profile/',profile),path('resume/',resume),path('jobs/',dashboard),path('update/',update),path('assets/<str:filename>',asset)]
+urlpatterns=[path('pulse/',pulse),path('',login),path('login/',login),path('logout/',logout),path('profile/',profile),path('resume/',resume),path('jobs/',dashboard),path('update/',update),path('assets/<str:filename>',asset)]
