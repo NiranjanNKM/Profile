@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scout · Your job search</title><link rel="stylesheet" href="/assets/main.css"></head>
+<body><header><nav><a class="brand" href="/"><i>◢</i>Scout</a>{% if m %}<a href="/jobs/">Jobs</a><a href="/profile/">Profile</a><form method="post" action="/logout/">{% csrf_token %}<button class="outline">Sign out</button></form>{% else %}<span>2 days free · ₹49/month</span>{% endif %}</nav></header>
+<main>{% block main %}{% endblock %}</main>
+<footer>Scout &nbsp; / &nbsp; India &nbsp; · &nbsp; No payment details collected</footer></body></html>

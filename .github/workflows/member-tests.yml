@@ -1,0 +1,22 @@
+name: Scout member tests
+on:
+  push:
+    paths: ['scout/**', '.github/workflows/member-tests.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scout/requirements.txt
+      - working-directory: scout
+        run: |
+          export SCOUT_SECRET=$(openssl rand -hex 48)
+          export SCOUT_DB="$RUNNER_TEMP/test.sqlite3"
+          python manage.py makemigrations --check --dry-run
+          python manage.py test

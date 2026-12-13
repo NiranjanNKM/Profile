@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="hero compact"><small>{{ m.city }} · {{ m.notice }} DAYS’ NOTICE</small><h1>Welcome, {{ m.name }}</h1><p>{% if m.paid_until %}Membership until {{ m.paid_until }}{% else %}Free trial until {{ m.trial_end|date:"j M Y, g:i a" }} IST{% endif %}</p></section>
+<div class="layout board"><section><h2>Matches in {{ m.city }}</h2>
+{% for j in jobs %}<article class="card item"><h3><a href="{{ j.url }}" rel="noopener" target="_blank">{{ j.title }} ↗</a></h3><p>{{ j.company|capfirst }} · {{ j.location }} · {{ j.date }}</p>
+<form method="post" action="/update/" class="actions">{% csrf_token %}<input type="hidden" name="url" value="{{ j.url }}"><button name="status" value="Applying">Apply on site ↗</button><button class="outline" name="status" value="Saved">Save</button><button class="plain" name="status" value="Skipped">Skip</button></form></article>
+{% empty %}<div class="card">No new roles in the Bengaluru feed match these preferences. Use your city searches for more openings.</div>{% endfor %}
+<h2>My applications</h2>
+{% for a in history %}<article class="card item"><a href="{{ a.url }}" rel="noopener noreferrer" target="_blank">{{ a.title }} ↗</a><p>{{ a.company }} · {{ a.updated|date:"j M" }}</p><form class="actions" method="post" action="/update/">{% csrf_token %}<input name="url" type="hidden" value="{{ a.url }}"><select aria-label="Status" name="status">{% for s in states %}<option {% if a.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button class="outline">Update</button></form></article>
+{% empty %}<p>Save a role or start an application to track it here.</p>{% endfor %}</section>
+<aside><section class="card"><small>{{ provider }}</small><h2>Search {{ m.city }}</h2>{% for title,link in roles %}<a class="link" href="{{ link }}" target="_blank" rel="noopener noreferrer">{{ title }} ↗</a>{% endfor %}<p>Finish the application on the employer’s website. Mark it Applied once you see confirmation.</p><a href="/profile/">Edit preferences</a></section>
+<form class="card" method="post" action="/update/">{% csrf_token %}<h3>Track another job</h3><label>Job title<input name="title" required maxlength="200"></label><label>Job link<input type="url" name="url" required pattern="https://.+" placeholder="https://…"></label><button name="status" value="Saved">Save job</button></form>
+</aside></div>{% endblock %}

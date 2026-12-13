@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block main %}<section class="card narrow"><small>SCOUT MEMBERSHIP</small>
+{% if m.review %}<h1>Trial needs review</h1><p>Some details overlap a previous trial. Use your original account if you have one. If this is an error, ask the site administrator to review your account. No new trial has started.</p>
+{% else %}<h1>Your trial has ended</h1><p>Your two-day trial ended {{ m.trial_end|date:"j M Y, g:i a" }} IST. The planned membership costs ₹49 per month. Payments are not available yet. Your saved preferences and applications remain on your account.</p>{% endif %}
+<a href="/profile/">View profile →</a></section>{% endblock %}

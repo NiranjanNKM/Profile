@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="layout"><aside><small>YOUR ACCOUNT</small><h1>Job preferences</h1><p>{{ m.email }}<br>{{ m.phone }}</p><span class="chip">✓ Email and phone verified</span>
+{% if m.resume %}<p><a href="/resume/">Download current résumé ↓</a></p>{% endif %}
+<div class="hint">{% if m.review %}Trial eligibility needs review.{% elif m.trial_end %}Trial ends {{ m.trial_end|date:"j M Y, g:i a" }} IST. Updating a profile keeps the same expiry.{% else %}Save your profile to start your free two-day trial. The planned price is ₹49/month. No automatic charges.{% endif %}</div></aside>
+<form class="card" method="post" enctype="multipart/form-data">{% csrf_token %}
+<h2>What are you looking for?</h2>
+{{ form.as_div }}
+<datalist id="cities"><option>Bengaluru</option><option>Chennai</option><option>Hyderabad</option><option>Mumbai</option><option>Pune</option><option>Gurugram</option><option>New Delhi</option></datalist>
+<p class="hint">We store your résumé encrypted. To identify repeat trials, we compare keyed fingerprints of contact details, LinkedIn profiles and résumé content. Overlapping details may require review. Your résumé is never sent automatically.</p>
+<button>{% if m.name %}Save preferences{% else %}Start my free trial{% endif %} →</button></form></div>
+{% endblock %}
