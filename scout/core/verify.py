@@ -1,8 +1,9 @@
+import json
 import base64, hashlib, hmac, os, secrets, urllib.request, urllib.parse
 from datetime import timedelta
 from django.conf import settings
 from django.core.mail import send_mail
-from django.db import transaction
+from core.transactions import identity_transaction
 from django.utils.timezone import now
 from .models import Challenge,Limit
 
@@ -13,6 +14,17 @@ def fingerprint(kind,value):
 def deliver(kind,target,code):
     message=f'Your Scout verification code is {code}. It expires in 10 minutes. Do not share this code.'
     if kind=='email':
+        if settings.RESEND_API_KEY:
+            payload = {'from': settings.DEFAULT_FROM_EMAIL, 'to': [target],
+                       'subject': 'Verify your Scout account', 'text': message}
+            req = urllib.request.Request('https://api.resend.com/emails',
+                data=json.dumps(payload).encode(),
+                headers={'Content-Type': 'application/json', 'User-Agent': 'Scout/1.0',
+                         'Authorization': 'Bearer ' + settings.RESEND_API_KEY})
+            with urllib.request.urlopen(req, timeout=10) as reply:
+                if not json.load(reply).get('id'):
+                    raise RuntimeError('Email delivery request was not accepted')
+            return
         if not settings.EMAIL_HOST or not settings.DEFAULT_FROM_EMAIL:
             raise RuntimeError()
         if send_mail('Verify your Scout account',message,settings.DEFAULT_FROM_EMAIL,[target])!=1:
@@ -32,7 +44,7 @@ def issue(request,kind,target):
     address=fingerprint(kind,target)
     nonce=secrets.token_hex(24)
     code=f'{secrets.randbelow(1000000):06d}'
-    with transaction.atomic():
+    with identity_transaction():
         Limit.objects.filter(expires__lte=stamp).delete()
         Challenge.objects.filter(created__lte=stamp-timedelta(minutes=10)).delete()
         if Challenge.objects.filter(address=address,created__gt=stamp-timedelta(seconds=60)).exists():
@@ -57,7 +69,7 @@ def issue(request,kind,target):
     request.session['step']=kind+'_code'
     request.session[kind]=target
 
-@transaction.atomic
+@identity_transaction()
 def confirm(request,kind,code):
     address=fingerprint(kind,request.session[kind])
     record=Challenge.objects.filter(address=address).first()

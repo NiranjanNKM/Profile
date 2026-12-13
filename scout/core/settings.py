@@ -9,8 +9,18 @@ ALLOWED_HOSTS=[os.getenv('SCOUT_HOST') or os.getenv('RENDER_EXTERNAL_HOSTNAME') 
 ROOT_URLCONF='core.urls'
 INSTALLED_APPS=['django.contrib.sessions','core']
 DEFAULT_AUTO_FIELD='django.db.models.BigAutoField'
-DATABASES={'default':{'ENGINE':'core.encrypted','NAME':os.environ['SCOUT_DB'],
-                      'OPTIONS':{'transaction_mode':'IMMEDIATE','timeout':12}}}
+if os.getenv('DATABASE_URL'):
+    import dj_database_url
+    database = dj_database_url.config()
+    if database['ENGINE'] != 'django.db.backends.postgresql':
+        raise ValueError('DATABASE_URL must be PostgreSQL')
+    if database['HOST'] not in ('localhost', '127.0.0.1'):
+        database['OPTIONS']['sslmode'] = 'verify-full'
+        database['OPTIONS']['sslrootcert'] = 'system'
+    DATABASES = {'default': database}
+else:
+    DATABASES={'default':{'ENGINE':'core.encrypted','NAME':os.environ['SCOUT_DB'],
+                          'OPTIONS':{'transaction_mode':'IMMEDIATE','timeout':12}}}
 MIDDLEWARE=['django.middleware.security.SecurityMiddleware','django.contrib.sessions.middleware.SessionMiddleware',
             'django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware',
             'django.middleware.clickjacking.XFrameOptionsMiddleware']
@@ -35,5 +45,6 @@ FILE_UPLOAD_MAX_MEMORY_SIZE=6*1024*1024
 DATA_UPLOAD_MAX_NUMBER_FILES=1
 MIDDLEWARE.insert(0,'core.privacy.protect')
 FILE_UPLOAD_HANDLERS=['django.core.files.uploadhandler.MemoryFileUploadHandler']
-PROVIDERS_READY=bool(EMAIL_HOST and DEFAULT_FROM_EMAIL and all(os.getenv(k) for k in ('TWILIO_SID','TWILIO_TOKEN','TWILIO_FROM')))
+RESEND_API_KEY=os.getenv('RESEND_API_KEY','')
+PROVIDERS_READY=bool((EMAIL_HOST or RESEND_API_KEY) and DEFAULT_FROM_EMAIL and all(os.getenv(k) for k in ('TWILIO_SID','TWILIO_TOKEN','TWILIO_FROM')))
 FEED=Path(os.getenv('SCOUT_FEED',BASE.parent/'jobs/jobs.json'))

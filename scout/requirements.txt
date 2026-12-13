@@ -7,3 +7,5 @@ pycparser==3.12
 pypdf==6.21.4
 sqlparse==0.6.1
 sqlcipher3-binary==0.6.0
+dj-database-url==3.1.2
+psycopg[binary]==3.3.10

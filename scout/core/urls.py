@@ -6,7 +6,7 @@ from django import forms
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
-from django.db import transaction
+from core.transactions import identity_transaction
 from django.http import JsonResponse,FileResponse,HttpResponse,HttpResponseForbidden,Http404
 from django.shortcuts import render,redirect
 from django.urls import path
@@ -88,7 +88,7 @@ def login(request):
                 session['verified_at']=now().timestamp()
                 session['step']='phone'
             else:
-                with transaction.atomic():
+                with identity_transaction():
                     email,phone=session['email'],session['phone']
                     m=Member.objects.filter(email=email).first()
                     if not m and not Member.objects.filter(phone=phone).exists():
@@ -139,7 +139,7 @@ def profile(request):
                 form.add_error('resume','Use a readable, unencrypted PDF with at least 100 characters of résumé text.')
         elif not m.resume:form.add_error('resume','Please upload your résumé.')
         if form.is_valid():
-            with transaction.atomic():
+            with identity_transaction():
                 m=Member.objects.get(pk=m.pk)
                 conflict=Claim.objects.filter(fingerprint__in=ids).exclude(owner=m).exists()
                 if conflict and m.trial_start:
@@ -161,7 +161,7 @@ def profile(request):
 def resume(request):
     m=user(request)
     if not m or not m.resume:raise Http404()
-    response=HttpResponse(cipher.decrypt(m.resume),content_type='application/pdf')
+    response=HttpResponse(cipher.decrypt(bytes(m.resume)),content_type='application/pdf')
     response['Content-Disposition']='attachment; filename="resume.pdf"'
     return response
 

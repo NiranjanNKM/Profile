@@ -6,7 +6,11 @@ This is a separate server application. The existing personal GitHub Pages dashbo
 
 ## Deploy
 
-Use a Linux host with HTTPS and persistent disk. The included Render Blueprint is one option. It requests a paid Starter service and persistent disk only if you choose to provision it. Review hosting and SMS costs first. Set the secret values through your host’s secret manager. Never put them in the repository or chat.
+The Render blueprint selects Free compute. Connect a Neon Free project by entering its connection string as DATABASE_URL in Render. Use a fresh database for the pilot. Neon provides storage encryption and Scout encrypts each résumé before upload. PostgreSQL administrators with database access can read other profile fields. SQLCipher continues to protect the full file on self-hosted deployments.
+
+In Render Environment set RESEND_API_KEY and SMTP_FROM to enable HTTPS email from a verified Resend domain. Keep Resend on Free. Registration also requires working mobile verification. Leave SMS credentials unset to keep signups paused. A Render Free instance sleeps after inactivity. Its listing snapshot comes from the GitHub Actions refresh on deployment.
+
+### Self-hosted SQLCipher setup
 
 1. From the repository root install Python 3.12 and run `pip install -r scout/requirements.txt`.
 2. Set `SCOUT_HOST` to the hostname without a scheme (automatic for the default Render domain). Set `SCOUT_DB` to an absolute path on a private durable volume outside the web root. Generate a long random `SCOUT_SECRET` with `openssl rand -hex 48`. Back up this key separately from the database. Loss or unplanned rotation makes encrypted résumés unreadable and invalidates trial fingerprints.
@@ -32,8 +36,8 @@ Run `SCOUT_DB=:memory: SCOUT_SECRET=$(openssl rand -hex 48) python manage.py tes
 
 ## Private deployment and boundaries
 
-You can use an existing Linux computer without buying hosting. Install the dependencies in a virtual environment, use your own HTTPS endpoint and a private volume, then follow the deployment steps above. For local development only set LOCAL_HTTP=1, bind Gunicorn to loopback, and do not use live data. The Render configuration is optional and requests a paid service. No paid server is required to run the code on an existing machine.
+You can use an existing Linux computer without buying hosting. Install the dependencies in a virtual environment, use your own HTTPS endpoint and a private volume, then follow the deployment steps above. For local development only set LOCAL_HTTP=1, bind Gunicorn to loopback, and do not use live data. The Render configuration uses the free plan. No paid server is required to run the code on an existing machine.
 
 The application stays locked if either OTP provider is unconfigured. The root shows only employer counts and the latest scan time in that state. Anonymous GET /pulse/ contains these three public metrics. Member revisions require a current trial or entitlement. No default credentials, test login, or OTP bypass are shipped. OTP providers necessarily receive the destination and message. Search sites see the selected search terms when a user follows a search link. Secure email, carrier and hosting accounts separately.
 
-All member database pages including session records are encrypted by SQLCipher, using a separate key derived from SCOUT_SECRET. PDF bytes are additionally encrypted with Fernet. Use a new database file. An existing plaintext SQLite database cannot be opened directly. Back up and migrate it offline with SQLCipher export before switching an existing installation. Back up the stable secret separately. Enforce restrictive file permissions, disk encryption, controlled administrative access and HTTPS. Data is decrypted in the running server. This does not protect against a compromised server, stolen keys, administrator access or an infected client. The older personal /jobs/ site stores history locally and is outside these protections.
+On SQLCipher installations all member database pages including session records are encrypted by SQLCipher, using a separate key derived from SCOUT_SECRET. PDF bytes are additionally encrypted with Fernet. Use a new database file. An existing plaintext SQLite database cannot be opened directly. Back up and migrate it offline with SQLCipher export before switching an existing installation. Back up the stable secret separately. Enforce restrictive file permissions, disk encryption, controlled administrative access and HTTPS. Data is decrypted in the running server. This does not protect against a compromised server, stolen keys, administrator access or an infected client. The older personal /jobs/ site stores history locally and is outside these protections.

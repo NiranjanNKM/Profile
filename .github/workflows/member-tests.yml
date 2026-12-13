@@ -8,6 +8,13 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 3s --health-timeout 3s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,3 +27,4 @@ jobs:
           export SCOUT_DB="$RUNNER_TEMP/test.sqlite3"
           python manage.py makemigrations --check --dry-run
           python manage.py test
+          DATABASE_URL=postgresql://postgres:ci_only@localhost:5432/postgres python manage.py test

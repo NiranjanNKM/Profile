@@ -155,6 +155,8 @@ class Flow(TestCase):
         import tempfile,sqlite3
         from pathlib import Path
         from django.db import connection
+        if connection.vendor != 'sqlite':
+            self.skipTest('SQLCipher file format test')
         with tempfile.TemporaryDirectory() as folder:
             target=Path(folder)/'encrypted.db'
             params=connection.get_connection_params()
