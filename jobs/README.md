@@ -20,3 +20,16 @@
 ## Local testing
 
 From the repository root, run `python3 jobs/scan.py` to refresh the public JSON and `python3 -m http.server 8765 --bind 127.0.0.1` to serve the site at http://127.0.0.1:8765/jobs/. The published feed takes precedence when reachable.
+
+## Apply or skip
+
+Choose **Apply** for a specific listing, review the destination and select your submission method. **Skip** hides the listing. **Skip 7**, for example, hides all seven matching IDs. Use the Skipped status filter and change a listing to Saved to restore it.
+
+### Direct Greenhouse jobs on desktop Chrome
+
+1. [Download the helper](https://niranjannkm.github.io/Profile/jobs/scout-helper.zip), extract the ZIP, open `chrome://extensions`, enable Developer mode and choose **Load unpacked**. Select the folder containing manifest.json. Only install if you trust the [code](helper/) and your browser permits it. Reload the dashboard.
+2. In **Application profile**, enter contact details and attach a PDF up to 5 MB. Text fields use session storage for this tab. The PDF remains in memory until reload. Close the tab to end the session. This is separate from Gmail.
+3. Choose **Apply** on a role labeled Greenhouse helper available. Check the employer, job description, answers, résumé and terms, then choose **Approve & auto-submit** to authorize a single attempt. The employer may receive data during form filling. Keep both tabs open.
+4. The extension checks the exact URL, employer and title, fills recognized contact, LinkedIn, website, current CTC and notice period fields, and attaches the PDF. It clicks Submit application only for a supported form. Extra questions, consent, required phone fields or verification can require manual completion. The helper does not retry a submission. **Needs input** means check the employer tab. **Check portal** means the outcome is uncertain. Confirm manually before changing status. A confirmation page can trigger **Applied**. Verify your receipt with the employer.
+
+The helper only handles direct job-boards.greenhouse.io listings using the supported form layout. For other portals, including LinkedIn and Naukri, choose Continue on site, complete the application yourself and update its status. The extension does not access those accounts. Email sending still requires approval of each recipient.

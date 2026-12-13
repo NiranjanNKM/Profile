@@ -1,0 +1,13 @@
+{
+  "name": "Scout application helper",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "description": "Submit an approved listing on a matching Greenhouse form and report the result to Scout.",
+  "permissions": ["scripting"],
+  "host_permissions": ["https://job-boards.greenhouse.io/*"],
+  "content_scripts": [{
+    "matches": ["https://niranjannkm.github.io/Profile/jobs/*"],
+    "js": ["bridge.js"]
+  }],
+  "background": {"service_worker": "worker.js"}
+}

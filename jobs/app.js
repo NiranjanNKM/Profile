@@ -1,7 +1,7 @@
 'use strict'
 const $=id=>document.getElementById(id), dialog=document.querySelector('dialog')
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
-const stages=['New','Saved','Applied','Sent','Interview','Offer','Rejected','Skipped','Check Gmail']
+const stages=['New','Saved','Applied','Sent','Interview','Offer','Rejected','Skipped','Applying','Needs input','Check portal','Check Gmail']
 const options=a=>a.map(x=>'<option>'+esc(x)+'</option>').join('')
 const load=()=>JSON.parse(localStorage.scoutV1||'{}')
 let db=load(), feed=[], page=0, scan, resume, client=localStorage.scoutClient||''
@@ -42,7 +42,7 @@ function render(){
  $('setup').textContent=client?'Email settings':'Set up Gmail'
  const records=Object.values(db), all=[...feed.filter(j=>!db[j.url]),...records]
  const count=s=>records.filter(j=>s.includes(j.status)).length
- const active=['Applied','Sent','Interview','Offer','Rejected','Check Gmail']
+ const active=['Applied','Sent','Interview','Offer','Rejected','Applying','Needs input','Check portal','Check Gmail']
  const metrics=[['Matches',feed.length],['Saved',count(['Saved'])],['Applications',count(active)],['Interviews',count(['Interview'])]]
  $('stats').innerHTML=metrics.map(([name,n],i)=>'<button><i><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+icons[i]+'"/></svg></i><span><b>'+n+'</b>'+name+'</span></button>').join('')
  ;[...$('stats').children].forEach((b,i)=>b.onclick=()=>go(i>=2?1:0,[undefined,'Saved',undefined,'Interview'][i]))
@@ -62,8 +62,11 @@ function render(){
   const j=group[0], row=document.createElement('article')
   row.className='row'
   row.innerHTML='<span class="mark">'+esc(j.company.slice(0,2).toUpperCase())+'</span><div><button class="title">'+esc(j.title)+'</button><div class="meta">'+esc(j.company)+' · '+esc(j.location)+' · '+esc(j.at?fmt(j.at):j.date)+'</div><small>'+esc(j.source||'Careers')+'</small><span class="tag">'+esc(j.status)+'</span>'+(group.length>1?' <small>'+group.length+' listings</small>':'')+'</div><button>'+(j.status==='New'?'Save':'Review')+'</button>'
+  if(j.attempted&&j.status==='Applying')row.lastChild.textContent='Status'
   row.querySelector('.title').onclick=()=>detail(db[j.url]||j,group)
   row.lastChild.onclick=()=>j.status==='New'?save(j,'Saved'):detail(db[j.url]||j,group)
+  if(j.reason&&!j.at){const note=document.createElement('p');note.textContent=j.reason;row.querySelector('div').append(note)}
+  decisions(row,j,group)
   $('list').append(row)
  }
  if(!groups.size)$('list').innerHTML='<div class="card">'+(q||f!=='All statuses'?'No results for these filters.':page?'No records yet. Open a role to update its status.':'No matches available. Try a job board or add a listing.')+'</div>'
@@ -82,8 +85,8 @@ $('close').onclick=()=>dialog.close()
 function detail(j,group=[j]){
  modal(j.company,'<h3>'+esc(j.title)+'</h3><p>'+esc(j.location)+' · '+esc(j.date)+'</p>'+
  (group.length>1?'<label>Listing ID<select id="variant">'+options(group.map(v=>v.url.match(/\d{5,}/g)?.pop()||v.url))+'</select></label>':'')+
- '<a href="'+esc(j.url)+'" target="_blank" rel="noopener noreferrer">Open listing & apply ↗</a><label>Status<select id="stage">'+options(stages.filter(s=>s!=='Sent'&&s!=='Check Gmail'||s===j.status))+'</select></label><label>Notes<textarea id="note" placeholder="Recruiter, interview dates, next steps…">'+esc(j.note)+'</textarea></label>'+
- (j.messageId?'<p>Gmail accepted · '+esc(j.to)+' · '+esc(j.messageId)+'</p>':j.pending?'<p>Check Gmail Sent for '+esc(j.to)+' before updating this record.</p>':'<button type="button" id="compose">Apply by email</button>')+
+ '<a href="'+esc(j.url)+'" target="_blank" rel="noopener noreferrer">Open listing & apply ↗</a><label>Status<select id="stage">'+options(stages.filter(s=>!['Sent','Check Gmail','Applying'].includes(s)||s===j.status))+'</select></label><label>Notes<textarea id="note" placeholder="Recruiter, interview dates, next steps…">'+esc(j.note)+'</textarea></label>'+
+ (j.messageId?'<p>Gmail accepted · '+esc(j.to)+' · '+esc(j.messageId)+'</p>':j.attempted?'<p>'+esc(j.reason)+'</p>':j.pending?'<p>Check Gmail Sent for '+esc(j.to)+' before updating this record.</p>':'<button type="button" id="compose">Apply by email</button>')+
  '<p>Only mark Applied after submitting on the employer’s site.</p>', 'Save changes',()=>save(j,$('stage').value,$('note').value))
  $('stage').value=j.status
  if($('variant')){$('variant').selectedIndex=group.indexOf(j);$('variant').onchange=()=>detail(group[$('variant').selectedIndex],group)}
@@ -225,4 +228,4 @@ async function refresh(){
  $('health').className='warn';$('health').textContent='Feed unavailable · check scan'
 }
 window.onstorage=()=>{db=load();render()}
-render();refresh();setInterval(refresh,900000)
+window.addEventListener('DOMContentLoaded',()=>{render();refresh();setInterval(refresh,900000)})
