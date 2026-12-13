@@ -29,7 +29,7 @@ async function run(request){
  return {status:'Needs input',reason:'The form took too long to open. Continue in the employer tab.'}
 }
 chrome.runtime.onMessage.addListener((request,sender,reply)=>{
- if(!sender.url?.startsWith('https://niranjannkm.github.io/Profile/jobs/')||
+ if(!['https://niranjannkm.github.io/Profile/jobs/','https://scout-members.onrender.com/jobs/'].some(prefix=>sender.url?.startsWith(prefix))||
     !/^https:\/\/job-boards\.greenhouse\.io\/[a-z0-9_-]+\/jobs\/\d+$/i.test(request.url)||busy.has(request.url))return
  busy.add(request.url)
  run(request).then(reply).catch(()=>reply({status:'Check portal',reason:'Tab closed or unavailable. Verify the outcome on the employer site.'})).finally(()=>busy.delete(request.url))

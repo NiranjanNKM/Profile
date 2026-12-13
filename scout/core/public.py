@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2] / 'jobs'
 FILES = {'index.html', 'app.js', 'decisions.js', 'live.js', 'style.css',
-         'city.svg', 'jobs.json', 'scout-helper.zip'}
+         'welcome.html', 'city.svg', 'jobs.json', 'scout-helper.zip'}
 
 def application(environ, start_response):
     if environ['REQUEST_METHOD'] not in {'GET', 'HEAD'}:
@@ -12,7 +12,7 @@ def application(environ, start_response):
         return []
     path = environ['PATH_INFO']
     if path in {'/', '/login', '/login/'}:
-        start_response('302 Found', [('Location', 'https://niranjannkm.github.io/Profile/membership/'),
+        start_response('302 Found', [('Location', '/jobs/welcome.html'),
                                      ('Cache-Control', 'no-store')])
         return []
     if path == '/jobs':
