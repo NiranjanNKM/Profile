@@ -23,7 +23,7 @@ From the repository root, run `python3 jobs/scan.py` to refresh the public JSON 
 
 ## Apply or skip
 
-Choose **Apply** for a specific listing, review the destination and select your submission method. **Skip** hides the listing. **Skip 7**, for example, hides all seven matching IDs. Use the Skipped status filter and change a listing to Saved to restore it.
+Choose **Apply** for a specific listing, review the destination and select your submission method. Skipped listings stay in Job matches. Use Apply again to reopen a previously submitted role.
 
 ### Direct Greenhouse jobs on desktop Chrome
 

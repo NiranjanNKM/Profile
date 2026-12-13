@@ -31,7 +31,7 @@ class Profile(forms.Form):
     resume=forms.FileField(label='Résumé PDF',required=False,widget=forms.FileInput(attrs={'accept':'application/pdf'}),help_text='Text-based PDF, up to 5 MB and 15 pages. A new upload replaces the previous version.')
 
 def user(request):
-    return Member.objects.filter(pk=request.session.get('member'),email_verified__isnull=False,phone_verified__isnull=False).first()
+    return Member.objects.filter(pk=request.session.get('member'),email_verified__isnull=False).first()
 
 def active(m):
     return bool(m and not m.review and m.name and m.resume and any(t and t>now() for t in [m.trial_end,m.paid_until]))
@@ -52,6 +52,9 @@ def login(request):
     if session.get('verified_at',0) and now().timestamp()-session['verified_at']>1200:
         session.flush()
     step=session.get('step','email')
+    if step not in ('email','email_code'):
+        session.flush()
+        step='email'
     error=''
     if request.method=='POST':
         post=request.POST
@@ -69,41 +72,18 @@ def login(request):
                 error=issue(request,'email',email)
             except ValidationError:
                 error='Enter a valid email address.'
-        elif step=='phone':
-            phone=re.sub(r'[ ()-]','',post.get('phone',''))
-            if re.fullmatch(r'[6-9]\d{9}',phone):phone='+91'+phone
-            if not re.fullmatch(r'\+91[6-9]\d{9}',phone):
-                error='Enter a 10-digit Indian mobile number.'
-            else:
-                existing=Member.objects.filter(email=session['email']).first()
-                if existing and existing.phone!=phone:
-                    error='Use the mobile number already linked to this email.'
-                else:
-                    error=issue(request,'phone',phone)
-        elif step.endswith('_code'):
-            kind=step.split('_')[0]
-            if not confirm(request,kind,post.get('code','').strip()):
+        elif step=='email_code':
+            if not confirm(request,'email',post.get('code','').strip()):
                 error='Code incorrect or expired. After five attempts, request another code.'
-            elif kind=='email':
-                session['verified_at']=now().timestamp()
-                session['step']='phone'
             else:
                 with identity_transaction():
-                    email,phone=session['email'],session['phone']
-                    m=Member.objects.filter(email=email).first()
-                    if not m and not Member.objects.filter(phone=phone).exists():
-                        m=Member.objects.create(email=email,phone=phone,email_verified=now(),phone_verified=now())
-                    if not m or m.phone!=phone:
-                        session.flush()
-                        step='email'
-                        error='These details are already linked to another account. Use the original email and mobile number.'
-                    else:
-                        session.flush()
-                        session['member']=m.pk
-                        rotate_token(request)
-                        return redirect('/jobs/' if m.name else '/profile/')
+                    member,_=Member.objects.get_or_create(email=session['email'],defaults={'email_verified':now()})
+                session.flush()
+                session['member']=member.pk
+                rotate_token(request)
+                return redirect('/jobs/' if member.name else '/profile/')
         if not error:return redirect('/')
-    return render(request,'login.html',{'step':step,'error':error,'destination':session.get(step.split('_')[0],''),'progress':['email','email_code','phone','phone_code'].index(step)+1})
+    return render(request,'login.html',{'step':step,'error':error,'destination':session.get(step.split('_')[0],''),'progress':['email','email_code'].index(step)+1})
 
 @require_POST
 def logout(request):
@@ -127,7 +107,7 @@ def profile(request):
     if request.method=='POST' and form.is_valid():
         fields=form.cleaned_data.copy()
         upload=fields.pop('resume')
-        ids=[fingerprint('mail',canonical(m.email)),fingerprint('mobile',m.phone)]
+        ids=[fingerprint('mail',canonical(m.email))]
         if fields['linkedin']:
             ids.append(fingerprint('linkedin',fields['linkedin'].rstrip('/').split('/')[-1].casefold()))
         if upload:
@@ -214,9 +194,9 @@ def dashboard(request):
     if not m.name:return redirect('/profile/')
     if not active(m):return render(request,'locked.html',{'m':m},status=403)
     history=Application.objects.filter(owner=m).order_by('-updated')
-    seen=set(history.values_list('url',flat=True))
+    statuses=dict(history.values_list('url','status'))
     return render(request,'dashboard.html',{'m':m,'roles':list(searches(m)),'provider':dict(METHODS)[m.method],
-        'jobs':[j for u,j in jobs(m).items() if u not in seen],'history':history,'states':STATES})
+        'jobs':[dict(j,status=statuses.get(u,'New')) for u,j in jobs(m).items()],'history':history,'states':STATES})
 
 @require_POST
 def update(request):

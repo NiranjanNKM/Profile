@@ -26,17 +26,13 @@ def pdf(line):
 @override_settings(SECURE_SSL_REDIRECT=False,PROVIDERS_READY=True)
 class Flow(TestCase):
     def setUp(self):
-        self.sms=patch('core.verify.deliver').start()
+        self.delivery=patch('core.verify.deliver').start()
         self.addCleanup(patch.stopall)
 
     def checkin(self,n=1):
         self.client=Client()
         self.client.post('/',{'email':f'person{n}@example.org'})
-        self.client.post('/',{'code':self.sms.call_args.args[2]})
-        self.assertEqual(self.client.get('/jobs/').status_code,302)
-        self.client.post('/',{'phone':f'988888888{n}'})
-        self.assertEqual(self.client.get('/profile/').status_code,302)
-        self.client.post('/',{'code':self.sms.call_args.args[2]})
+        self.client.post('/',{'code':self.delivery.call_args.args[2]})
         self.assertEqual(self.client.get('/profile/').status_code,200)
 
     def enroll(self,line='AI engineering experience in retail. ',linkedin=''):
@@ -84,7 +80,7 @@ class Flow(TestCase):
 
     def test_invalid(self):
         self.client.post('/',{'email':'test@example.org'})
-        code=self.sms.call_args.args[2]
+        code=self.delivery.call_args.args[2]
         for i in range(5):self.client.post('/',{'code':'invalid'})
         self.client.post('/',{'code':code})
         self.assertEqual(self.client.session['step'],'email_code')
@@ -94,7 +90,7 @@ class Flow(TestCase):
         with self.assertRaises(ValueError):analyse(b'%PDF-broken')
 
     def test_no_provider(self):
-        self.sms.side_effect=RuntimeError()
+        self.delivery.side_effect=RuntimeError()
         self.assertContains(self.client.post('/',{'email':'test@example.org'}),'could not send')
         self.assertFalse(Challenge.objects.exists())
 
@@ -124,21 +120,22 @@ class Flow(TestCase):
         self.assertEqual(self.client.get('/jobs/').status_code,200)
         with self.assertRaises(CommandError):call_command('review_trial',release=pk)
 
-    def test_shared_phone(self):
+    def test_decided_job_remains_visible(self):
         self.checkin()
-        self.client=Client()
-        self.client.post('/',{'email':'other@example.org'})
-        self.client.post('/',{'code':self.sms.call_args.args[2]})
-        self.client.post('/',{'phone':'+91 9888888881'})
-        self.assertContains(self.client.post('/',{'code':self.sms.call_args.args[2]}),'already linked')
-        self.assertEqual(Member.objects.count(),1)
+        self.enroll()
+        listing=self.client.get('/jobs/').context['jobs'][0]
+        for status in ['Skipped','Applied']:
+            self.client.post('/update/',{'url':listing['url'],'status':status})
+            result=self.client.get('/jobs/')
+            matches={job['url']:job['status'] for job in result.context['jobs']}
+            self.assertEqual(matches[listing['url']],status)
 
     @override_settings(PROVIDERS_READY=False)
     def test_locked_without_providers(self):
         self.assertContains(self.client.get('/'),'Registration paused')
         self.assertEqual(self.client.post('/',{'email':'test@example.org'}).status_code,405)
         self.assertFalse(Challenge.objects.exists())
-        self.sms.assert_not_called()
+        self.delivery.assert_not_called()
 
     def test_feed_access(self):
         public=self.client.get('/pulse/')

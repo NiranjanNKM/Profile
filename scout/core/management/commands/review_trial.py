@@ -17,7 +17,7 @@ class Command(BaseCommand):
             return
         m=queue.filter(pk=opts['release']).first()
         if not m:raise CommandError('No eligible review found.')
-        keys=analyse(cipher.decrypt(bytes(m.resume)))+[fingerprint('mail',canonical(m.email)),fingerprint('mobile',m.phone)]
+        keys=analyse(cipher.decrypt(bytes(m.resume)))+[fingerprint('mail',canonical(m.email))]
         if m.linkedin:keys.append(fingerprint('linkedin',m.linkedin.rstrip('/').split('/')[-1].casefold()))
         for key in keys:Claim.objects.get_or_create(fingerprint=key,defaults={'owner':m})
         m.trial_start=now()

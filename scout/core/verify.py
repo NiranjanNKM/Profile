@@ -29,16 +29,6 @@ def deliver(kind,target,code):
             raise RuntimeError()
         if send_mail('Verify your Scout account',message,settings.DEFAULT_FROM_EMAIL,[target])!=1:
             raise RuntimeError()
-    else:
-        sid=os.environ['TWILIO_SID']
-        auth=base64.b64encode((sid+':'+os.environ['TWILIO_TOKEN']).encode()).decode()
-        data=urllib.parse.urlencode({'To':target,'From':os.environ['TWILIO_FROM'],'Body':message}).encode()
-        req=urllib.request.Request('https://api.twilio.com/2010-04-01/Accounts/'+sid+'/Messages.json',data,
-                                   headers={'Authorization':'Basic '+auth})
-        with urllib.request.urlopen(req,timeout=10) as reply:
-            if reply.status!=201:
-                raise RuntimeError()
-
 def issue(request,kind,target):
     stamp=now()
     address=fingerprint(kind,target)

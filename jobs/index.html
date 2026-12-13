@@ -14,10 +14,10 @@
 <section><div class="bar"><h2 id="heading">Job matches</h2><button id="add" class="primary">＋ Add job</button></div>
 <div class="filters"><input id="query" type="search" placeholder="Search roles or companies" aria-label="Search"><select id="filter" aria-label="Status"></select><select id="order" aria-label="Sort"><option>Best fit</option><option>Newest</option></select></div>
 <div id="list"></div></section>
-<aside><section class="card"><h3>Apply assistant</h3><p>Choose Apply to review a listing or Skip to hide it. Find skipped jobs in the status filter.</p><button id="profile">Application profile</button><div id="install"></div></section><section class="card"><h3>Search job boards</h3><select id="term" aria-label="Role"></select><div id="links"></div><button id="alerts">Import job alerts</button><p>Open a search to apply on the platform. Import links to track them here.</p></section>
+<aside><section class="card"><h3>Apply assistant</h3><p>Applied and skipped roles stay in Job matches. Choose Apply again to revisit the employer’s listing.</p><button id="profile">Application profile</button><div id="install"></div></section><section class="card"><h3>Search job boards</h3><select id="term" aria-label="Role"></select><div id="links"></div><button id="alerts">Import job alerts</button><p>Open a search to apply on the platform. Import links to track them here.</p></section>
 <section class="card"><h3>Email applications</h3><p id="connection"></p><button id="setup">Set up Gmail</button></section>
 <p>History stays in this browser. Export a backup before clearing site data.</p><button id="backup">Export history ↓</button> <button id="restore">Restore</button><input hidden type="file" id="jsonFile" accept=".json">
 </aside></div></main>
 <dialog><form id="form"><div class="bar"><h2 id="modalTitle"></h2><button type="button" id="close" aria-label="Close">✕</button></div><div id="fields"></div><p id="error" role="alert"></p><button id="submit" class="primary">Save</button></form></dialog>
-<script defer src="app.js?v=2"></script>
-<script defer src="decisions.js"></script></html>
+<script defer src="live.js"></script><script defer src="app.js?v=3"></script>
+<script defer src="decisions.js?v=3"></script></html>

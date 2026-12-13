@@ -46,5 +46,5 @@ DATA_UPLOAD_MAX_NUMBER_FILES=1
 MIDDLEWARE.insert(0,'core.privacy.protect')
 FILE_UPLOAD_HANDLERS=['django.core.files.uploadhandler.MemoryFileUploadHandler']
 RESEND_API_KEY=os.getenv('RESEND_API_KEY','')
-PROVIDERS_READY=bool((EMAIL_HOST or RESEND_API_KEY) and DEFAULT_FROM_EMAIL and all(os.getenv(k) for k in ('TWILIO_SID','TWILIO_TOKEN','TWILIO_FROM')))
+PROVIDERS_READY=bool((EMAIL_HOST or RESEND_API_KEY) and DEFAULT_FROM_EMAIL)
 FEED=Path(os.getenv('SCOUT_FEED',BASE.parent/'jobs/jobs.json'))

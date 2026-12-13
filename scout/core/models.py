@@ -2,9 +2,7 @@ from django.db import models
 
 class Member(models.Model):
     email=models.EmailField(unique=True)
-    phone=models.CharField(max_length=16,unique=True)
     email_verified=models.DateTimeField()
-    phone_verified=models.DateTimeField()
     name=models.CharField(max_length=100,blank=True)
     linkedin=models.CharField(max_length=150,blank=True)
     notice=models.PositiveSmallIntegerField(default=0)

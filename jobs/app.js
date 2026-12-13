@@ -49,7 +49,7 @@ function render(){
  const q=$('query').value.toLowerCase(), f=$('filter').value
  $('order').hidden=page!==0
  let jobs=(page===2?records.flatMap(j=>j.events.map(e=>({...j,...e}))):page===1?records.filter(j=>active.includes(j.status)):all)
- .filter(j=>(f==='All statuses'?(page||j.status!=='Skipped'):j.status===f)&&(j.title+' '+j.company).toLowerCase().includes(q))
+ .filter(j=>(f==='All statuses'||j.status===f)&&(j.title+' '+j.company).toLowerCase().includes(q))
  .sort((a,b)=>page?(b.at||b.events[0].at).localeCompare(a.at||a.events[0].at):($('order').value==='Best fit'&&score(b)-score(a))||b.date.localeCompare(a.date))
  const groups=new Map()
  jobs.forEach(j=>{
@@ -210,22 +210,24 @@ function compose(j){
  const script=document.createElement('script');script.id='gis';script.src='https://accounts.google.com/gsi/client';script.onerror=()=>script.remove();document.head.append(script)
  }
 }
-$('health').onclick=()=>modal('Scan details',scan?'<p>Last successful scan · '+fmt(scan.time)+'</p><p>'+scan.jobs.length+' listings · '+(scan.sources-scan.failed.length)+' of '+scan.sources+' employer boards reached. '+esc(scan.failed.join(', '))+'</p><p>Runs every six hours. Dates reflect employer updates or publication. Ranking prioritizes data science, applied science and senior AI titles. Verify requirements and availability on the listing. Roles beyond the current scan remain in your history if saved.</p><a target="_blank" rel="noopener" href="https://github.com/NiranjanNKM/Profile/actions/workflows/bengaluru.yml">View scan logs ↗</a>':'<p>Unable to load the job feed. Refresh to try again.</p>')
+$('health').onclick=()=>modal('Scan details',scan?'<p>Last successful scan · '+fmt(scan.time)+'</p><p>'+scan.jobs.length+' listings · '+(scan.sources-scan.failed.length)+' of '+scan.sources+' employer boards reached. '+esc(scan.failed.join(', '))+'</p><p>The full scan runs every six hours. While this tab is visible, Scout also checks four Greenhouse boards every five minutes. Dates reflect employer updates or publication. Ranking prioritizes data science, applied science and senior AI titles. Verify requirements and availability on the listing. Roles beyond the current scan remain in your history if saved.</p><a target="_blank" rel="noopener" href="https://github.com/NiranjanNKM/Profile/actions/workflows/bengaluru.yml">View scan logs ↗</a>':'<p>Unable to load the job feed. Refresh to try again.</p>')
 async function refresh(){
  for(const src of ['https://raw.githubusercontent.com/NiranjanNKM/Profile/main/jobs/jobs.json','jobs.json']){
  try{
  const r=await fetch(src,{cache:'no-store',signal:AbortSignal.timeout(8000)})
  if(!r.ok)continue
  const data=await r.json()
- feed=data.jobs.map(j=>({...j,url:clean(j.url),company:pretty(j.company),status:'New'}))
+ const live=await refreshEmployerBoards(data.jobs)
+ feed=live.jobs.map(j=>({...j,url:clean(j.url),company:pretty(j.company),status:'New'}))
  scan=data
  const stale=Date.now()-Date.parse(scan.time)>12*3600000
  $('health').classList.toggle('warn',stale||!!scan.failed.length)
  $('health').textContent=(stale?'Delayed · ':'')+(scan.sources-scan.failed.length)+' boards · '+fmt(scan.time)
+ if(live.count) $('health').textContent=live.count+' boards live · '+fmt(today())+' · Scan details'
  render();return
  }catch{}
  }
  $('health').className='warn';$('health').textContent='Feed unavailable · check scan'
 }
 window.onstorage=()=>{db=load();render()}
-window.addEventListener('DOMContentLoaded',()=>{render();refresh();setInterval(refresh,900000)})
+window.addEventListener('DOMContentLoaded',()=>{render();refresh();setInterval(()=>{if(!document.hidden)refresh()},300000)})

@@ -4,17 +4,14 @@
 <article class="hero"><small>YOUR JOB SEARCH</small><h1>Find your next role.<br><em>Keep track of it.</em></h1><p>Choose your city, find openings that match your goals and follow each application from one place.</p></article>
 <article class="card signin">
 <div class="progress"><b class="p{{ progress }}"></b></div>
-<small>ACCOUNT SETUP &nbsp; / &nbsp; {{ progress }} OF 4</small>
+<small>ACCOUNT SETUP &nbsp; / &nbsp; {{ progress }} OF 2</small>
 <form method="post">{% csrf_token %}
 {% if step == 'email' %}
-<h2>Sign in or join Scout</h2><p>We'll verify your email and mobile number before you can access your workspace.</p>
+<h2>Sign in or join Scout</h2><p>We'll verify your email before you can access your workspace.</p>
 <label>Email address<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
 <button>Send email code →</button>
-{% elif step == 'phone' %}
-<h2>Verify your mobile</h2><p>Email verified. Use your own Indian mobile number. Returning members must use the number linked to their account.</p>
-<label>Mobile number<input name="phone" type="tel" autocomplete="tel" required placeholder="+91 98765 43210"></label><button>Send SMS code →</button>
 {% else %}
-<h2>Check your {% if step == 'phone_code' %}messages{% else %}email{% endif %}</h2>
+<h2>Check your email</h2>
 <p>Enter the six-digit code sent to {{ destination }}. It expires in 10 minutes.</p>
 <label>Verification code<input name="code" inputmode="numeric" pattern="[0-9]{6}" required maxlength="6" autocomplete="one-time-code" placeholder="000000"></label>
 <button>Verify & continue →</button>
@@ -23,6 +20,6 @@
 {% if error %}<p role="alert">{{ error }}</p>{% endif %}
 {% if step != 'email' %}<button class="plain" name="reset" formnovalidate>Start again</button>{% endif %}
 </form>
-<div class="hint">Email and SMS delivery services receive your contact details to deliver verification codes. One 48-hour trial per person, starting after profile setup. No card required. Access pauses when the trial ends.</div>
+<div class="hint">The email service receives your email address to deliver verification codes. One 48-hour trial per person, starting after profile setup. No card required. Access pauses when the trial ends.</div>
 </article></section>
 {% endblock %}

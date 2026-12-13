@@ -32,7 +32,7 @@ function trackPortal(j){
 }
 async function decide(j,group=[j]){
  const current=load()[j.url]||j
- if(!['New','Saved'].includes(current.status)||current.pending||current.messageId||current.attempted)return detail(current)
+ if(!['New','Saved','Skipped'].includes(current.status)||current.pending||current.messageId||current.attempted)return detail(current)
  const auto=supported(j),ready=auto&&helperReady()&&profile.email&&resume
  const badge=auto?'Greenhouse · assisted submission':'Employer website · manual submission'
  modal('Apply to '+j.company+'?','<h3>'+esc(j.title)+'</h3><p>'+esc(j.location)+' · '+badge+'</p>'+
@@ -65,7 +65,17 @@ document.addEventListener('scout-result',e=>{
  if(j?.status==='Applying'&&['Applied','Needs input','Check portal'].includes(status))save(j,status,j.note,{reason})
 })
 function decisions(row,j,group){
- if(page===2||!['New','Saved'].includes(j.status)||j.attempted||j.messageId||j.pending)return
+ if(page===0 && (!['New','Saved','Skipped'].includes(j.status)||j.attempted||j.pending||j.messageId)){
+  const reopen=document.createElement('a')
+  reopen.href=j.url
+  reopen.target='_blank'
+  reopen.rel='noopener noreferrer'
+  reopen.className='btn'
+  reopen.textContent=['Applied','Sent','Rejected','Offer','Interview'].includes(j.status)?'Apply again ↗':'Reopen listing ↗'
+  row.append(reopen)
+  return
+ }
+ if(page===2||!['New','Saved','Skipped'].includes(j.status)||j.attempted||j.messageId||j.pending)return
  const actions=document.createElement('section')
  actions.className='actions'
  const extra=document.createElement('p')

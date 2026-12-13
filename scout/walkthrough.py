@@ -11,8 +11,8 @@ root=Path(__file__).resolve().parent
 out=root.parent/'membership'
 out.mkdir(exist_ok=True)
 shutil.copytree(root/'assets',out/'assets',dirs_exist_ok=True)
-m=Member(name='Asha',email='asha@example.org',phone='+91 ••••• •••••',notice=30,city='Bengaluru',roles=['Senior AI Engineer','Applied Scientist'],method='linkedin')
-screens=[('index','Email','login',dict(step='email',progress=1)),('code','Code','login',dict(step='email_code',progress=2,destination=m.email)),('phone','Mobile','login',dict(step='phone',progress=3)),('sms','SMS','login',dict(step='phone_code',progress=4,destination=m.phone)),('profile','Preferences','profile',dict(m=m,form=Profile(initial={k:getattr(m,k) for k in Profile.base_fields if k!='resume'}))),('jobs','Jobs','dashboard',dict(m=m,provider='LinkedIn',roles=list(searches(m)),jobs=list(jobs(m).values())[:4],states=STATES,history=[])),('locked','Trial end','locked',dict(m=m))]
+m=Member(name='Asha',email='asha@example.org',notice=30,city='Bengaluru',roles=['Senior AI Engineer','Applied Scientist'],method='linkedin')
+screens=[('index','Email','login',dict(step='email',progress=1)),('code','Code','login',dict(step='email_code',progress=2,destination=m.email)),('profile','Preferences','profile',dict(m=m,form=Profile(initial={k:getattr(m,k) for k in Profile.base_fields if k!='resume'}))),('jobs','Jobs','dashboard',dict(m=m,provider='LinkedIn',roles=list(searches(m)),jobs=list(jobs(m).values())[:4],states=STATES,history=[])),('locked','Trial end','locked',dict(m=m))]
 for idx,(slug,label,tpl,ctx) in enumerate(screens):
     html=render_to_string(tpl+'.html',ctx)
     html=html.replace('/assets/','assets/').replace('Free trial until  IST','48 hours of trial access').replace('ended  IST','has ended')
