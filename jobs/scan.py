@@ -26,12 +26,15 @@ def scan(board):
     except Exception as e:
         print(board,str(e)[:80],flush=True)
         return None
-if __name__=='__main__':
+def collect():
     names=boards+smart
     with concurrent.futures.ThreadPoolExecutor(10) as pool:
         results=dict(zip(names,pool.map(scan,names)))
     jobs={j['url']:j for group in results.values() if group for j in group}
     failed=[k for k,v in results.items() if v is None]
     print(len(jobs),set(names)-set(failed),flush=True)
-    if len(failed)>len(names)*.6 or not jobs: raise SystemExit('Incomplete scan, preserving previous results')
-    pathlib.Path(__file__).with_name('jobs.json').write_text(json.dumps(dict(time=datetime.datetime.now(datetime.timezone.utc).isoformat(),sources=len(names),failed=failed,jobs=sorted(jobs.values(),key=lambda j:j['date'],reverse=True)),indent=2)+'\n')
+    if len(failed)>len(names)*.6 or not jobs: raise RuntimeError('Incomplete scan, preserving previous results')
+    return dict(time=datetime.datetime.now(datetime.timezone.utc).isoformat(),sources=len(names),failed=failed,jobs=sorted(jobs.values(),key=lambda j:j['date'],reverse=True))
+
+if __name__=='__main__':
+    pathlib.Path(__file__).with_name('jobs.json').write_text(json.dumps(collect(),indent=2)+'\n')

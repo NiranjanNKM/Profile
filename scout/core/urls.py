@@ -7,7 +7,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import transaction
-from django.http import FileResponse,HttpResponse,HttpResponseForbidden,Http404
+from django.http import JsonResponse,FileResponse,HttpResponse,HttpResponseForbidden,Http404
 from django.shortcuts import render,redirect
 from django.urls import path
 from django.utils.timezone import now
@@ -46,6 +46,8 @@ def canonical(email):
 def login(request):
     if user(request):
         return redirect('/jobs/')
+    if not settings.PROVIDERS_READY:
+        return render(request,'offline.html',summary(),status=405 if request.method=='POST' else 200)
     session=request.session
     if session.get('verified_at',0) and now().timestamp()-session['verified_at']>1200:
         session.flush()
@@ -182,9 +184,27 @@ def match(title,role):
     pattern={'AI Engineer':r'(?=.*\b(ai|genai|artificial intelligence)\b)(?=.*engineer)','Machine Learning Engineer':r'(?=.*\b(ml|machine learning)\b)(?=.*engineer)'}.get(family,family)
     return bool(re.search(pattern,title,re.I))
 
+def snapshot():
+    feed=settings.FEED if settings.FEED.exists() else settings.BASE.parent/'jobs/jobs.json'
+    return json.loads(feed.read_text())
+
+def summary():
+    data=snapshot()
+    return dict(boards=data['sources']-len(data['failed']),count=len(data['jobs']),updated=data['time'])
+
+@never_cache
+def pulse(request):
+    info=summary()
+    if request.GET.get('member')=='1':
+        m=user(request)
+        if not active(m):return HttpResponseForbidden()
+        last=Application.objects.filter(owner=m).order_by('-updated').values_list('updated',flat=True).first()
+        info['revision']=fingerprint('revision',str([last,m.roles,m.city,m.method,m.name,m.notice,m.trial_end,m.pk]))
+    return JsonResponse(info)
+
 def jobs(m):
     if m.city.casefold() not in ('bengaluru','bangalore'):return {}
-    items=json.loads((settings.BASE.parent/'jobs/jobs.json').read_text())['jobs']
+    items=snapshot()['jobs']
     return {j['url']:j for j in items if any(match(j['title'],r) for r in m.roles)}
 
 @never_cache
@@ -223,7 +243,7 @@ def update(request):
     return redirect('/jobs/')
 
 def asset(request,filename):
-    if filename not in ['city.svg','main.css']:raise Http404()
+    if filename not in ['city.svg','main.css','pulse.js']:raise Http404()
     return FileResponse(open(settings.BASE/'assets'/filename,'rb'))
 
-urlpatterns=[path('',login),path('logout/',logout),path('profile/',profile),path('resume/',resume),path('jobs/',dashboard),path('update/',update),path('assets/<str:filename>',asset)]
+urlpatterns=[path('pulse/',pulse),path('',login),path('logout/',logout),path('profile/',profile),path('resume/',resume),path('jobs/',dashboard),path('update/',update),path('assets/<str:filename>',asset)]

@@ -13,7 +13,7 @@ class Command(BaseCommand):
     def handle(self,*args,**opts):
         queue=Member.objects.filter(review=True,trial_start__isnull=True)
         if opts['release'] is None:
-            for m in queue:self.stdout.write(f'{m.pk} {m.email}')
+            for m in queue:self.stdout.write(f"Review member {m.pk}")
             return
         m=queue.filter(pk=opts['release']).first()
         if not m:raise CommandError('No eligible review found.')

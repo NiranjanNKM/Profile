@@ -23,7 +23,7 @@ def pdf(line):
     for off in offsets:out+=b'%010d 00000 n \n'%off
     return out+b'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF'%pos
 
-@override_settings(SECURE_SSL_REDIRECT=False)
+@override_settings(SECURE_SSL_REDIRECT=False,PROVIDERS_READY=True)
 class Flow(TestCase):
     def setUp(self):
         self.sms=patch('core.verify.deliver').start()
@@ -132,3 +132,44 @@ class Flow(TestCase):
         self.client.post('/',{'phone':'+91 9888888881'})
         self.assertContains(self.client.post('/',{'code':self.sms.call_args.args[2]}),'already linked')
         self.assertEqual(Member.objects.count(),1)
+
+    @override_settings(PROVIDERS_READY=False)
+    def test_locked_without_providers(self):
+        self.assertContains(self.client.get('/'),'Registration paused')
+        self.assertEqual(self.client.post('/',{'email':'test@example.org'}).status_code,405)
+        self.assertFalse(Challenge.objects.exists())
+        self.sms.assert_not_called()
+
+    def test_feed_access(self):
+        public=self.client.get('/pulse/')
+        self.assertEqual(set(public.json()),{'count','boards','updated'})
+        self.assertIn('no-store',public['Cache-Control'])
+        self.assertEqual(self.client.get('/pulse/?member=1').status_code,403)
+        self.checkin()
+        self.enroll()
+        revision=self.client.get('/pulse/?member=1').json()['revision']
+        self.client.post('/update/',{'url':'https://example.org/job','title':'Engineer','status':'Saved'})
+        self.assertNotEqual(revision,self.client.get('/pulse/?member=1').json()['revision'])
+
+    def test_storage_encryption(self):
+        import tempfile,sqlite3
+        from pathlib import Path
+        from django.db import connection
+        with tempfile.TemporaryDirectory() as folder:
+            target=Path(folder)/'encrypted.db'
+            params=connection.get_connection_params()
+            params['database']=str(target)
+            db=connection.get_new_connection(params)
+            db.execute('CREATE TABLE marker (contact TEXT)')
+            db.execute('INSERT INTO marker VALUES (?)',('test-person@example.org',))
+            db.commit()
+            db.close()
+            self.assertNotIn(b'test-person@example.org',target.read_bytes())
+            self.assertFalse(target.read_bytes().startswith(b'SQLite format'))
+            plain=sqlite3.connect(target)
+            with self.assertRaises(sqlite3.DatabaseError):
+                plain.execute('SELECT * FROM marker')
+            plain.close()
+            reopened=connection.get_new_connection(params)
+            self.assertEqual(reopened.execute('SELECT contact FROM marker').fetchone()[0],'test-person@example.org')
+            reopened.close()

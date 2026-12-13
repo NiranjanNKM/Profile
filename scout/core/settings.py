@@ -9,7 +9,7 @@ ALLOWED_HOSTS=[os.getenv('SCOUT_HOST') or os.getenv('RENDER_EXTERNAL_HOSTNAME') 
 ROOT_URLCONF='core.urls'
 INSTALLED_APPS=['django.contrib.sessions','core']
 DEFAULT_AUTO_FIELD='django.db.models.BigAutoField'
-DATABASES={'default':{'ENGINE':'django.db.backends.sqlite3','NAME':os.environ['SCOUT_DB'],
+DATABASES={'default':{'ENGINE':'core.encrypted','NAME':os.environ['SCOUT_DB'],
                       'OPTIONS':{'transaction_mode':'IMMEDIATE','timeout':12}}}
 MIDDLEWARE=['django.middleware.security.SecurityMiddleware','django.contrib.sessions.middleware.SessionMiddleware',
             'django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware',
@@ -33,3 +33,7 @@ EMAIL_TIMEOUT=10
 DEFAULT_FROM_EMAIL=os.getenv('SMTP_FROM','')
 FILE_UPLOAD_MAX_MEMORY_SIZE=6*1024*1024
 DATA_UPLOAD_MAX_NUMBER_FILES=1
+MIDDLEWARE.insert(0,'core.privacy.protect')
+FILE_UPLOAD_HANDLERS=['django.core.files.uploadhandler.MemoryFileUploadHandler']
+PROVIDERS_READY=bool(EMAIL_HOST and DEFAULT_FROM_EMAIL and all(os.getenv(k) for k in ('TWILIO_SID','TWILIO_TOKEN','TWILIO_FROM')))
+FEED=Path(os.getenv('SCOUT_FEED',BASE.parent/'jobs/jobs.json'))

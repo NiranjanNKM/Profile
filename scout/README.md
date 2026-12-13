@@ -12,7 +12,7 @@ Use a Linux host with HTTPS and persistent disk. The included Render Blueprint i
 2. Set `SCOUT_HOST` to the hostname without a scheme (automatic for the default Render domain). Set `SCOUT_DB` to an absolute path on a private durable volume outside the web root. Generate a long random `SCOUT_SECRET` with `openssl rand -hex 48`. Back up this key separately from the database. Loss or unplanned rotation makes encrypted résumés unreadable and invalidates trial fingerprints.
 3. Set `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD` and `SMTP_FROM` for an authorized STARTTLS sender on port 587. Set `TWILIO_SID`, `TWILIO_TOKEN` and `TWILIO_FROM` for a sender permitted to deliver the verification template to Indian mobiles. Confirm applicable carrier registration and template rules with your provider. Configure provider spending limits before enabling traffic. No OTP is printed or returned by the app.
 4. Use `TRUST_PROXY=1` only behind a controlled proxy that overwrites forwarded headers. Limit request bodies to 6 MB there. For loopback development only use `LOCAL_HTTP=1`. Do not expose that mode publicly.
-5. From scout run `python manage.py migrate`, then `gunicorn core.wsgi:application --workers 2 --bind 0.0.0.0:8000` behind the proxy. Schedule `python manage.py clearsessions` daily. Keep a single server instance with SQLite. Schedule backups and test restores. The built-in employer feed comes from the deployed checkout of jobs/jobs.json. Redeploy the latest feed to refresh it.
+5. From scout run `python manage.py migrate`, then `./serve.sh` behind the proxy. Schedule `python manage.py clearsessions` daily. Keep a single server instance with SQLCipher. Schedule backups and test restores. The launcher refreshes employer listings five minutes after each scan, retaining the last successful snapshot if a scan fails. Public counts and authenticated dashboard revisions are polled every ten seconds. Employer status changes require manual updates.
 6. Test email and phone delivery to your own devices and a full profile upload before opening registrations. Define a privacy notice, retention and deletion process, and a review contact before public use. HTTPS is required by default. Enable HSTS preload and subdomain coverage only after reviewing the whole domain.
 
 ## Rules
@@ -28,3 +28,12 @@ The member workspace opens employer forms and tracks each member’s choices. It
 ## Verification
 
 Run `SCOUT_DB=:memory: SCOUT_SECRET=$(openssl rand -hex 48) python manage.py test` with a disposable test database. Tests mock delivery. `python walkthrough.py` regenerates the public read-only screens with fictional data.
+
+
+## Private deployment and boundaries
+
+You can use an existing Linux computer without buying hosting. Install the dependencies in a virtual environment, use your own HTTPS endpoint and a private volume, then follow the deployment steps above. For local development only set LOCAL_HTTP=1, bind Gunicorn to loopback, and do not use live data. The Render configuration is optional and requests a paid service. No paid server is required to run the code on an existing machine.
+
+The application stays locked if either OTP provider is unconfigured. The root shows only employer counts and the latest scan time in that state. Anonymous GET /pulse/ contains these three public metrics. Member revisions require a current trial or entitlement. No default credentials, test login, or OTP bypass are shipped. OTP providers necessarily receive the destination and message. Search sites see the selected search terms when a user follows a search link. Secure email, carrier and hosting accounts separately.
+
+All member database pages including session records are encrypted by SQLCipher, using a separate key derived from SCOUT_SECRET. PDF bytes are additionally encrypted with Fernet. Use a new database file. An existing plaintext SQLite database cannot be opened directly. Back up and migrate it offline with SQLCipher export before switching an existing installation. Back up the stable secret separately. Enforce restrictive file permissions, disk encryption, controlled administrative access and HTTPS. Data is decrypted in the running server. This does not protect against a compromised server, stolen keys, administrator access or an infected client. The older personal /jobs/ site stores history locally and is outside these protections.

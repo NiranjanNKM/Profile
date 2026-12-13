@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% block main %}
+<p id="sync" data-member="1" aria-live="polite">Checking for updates…</p><script defer src="/assets/pulse.js"></script>
 <section class="hero compact"><small>{{ m.city }} · {{ m.notice }} DAYS’ NOTICE</small><h1>Welcome, {{ m.name }}</h1><p>{% if m.paid_until %}Membership until {{ m.paid_until }}{% else %}Free trial until {{ m.trial_end|date:"j M Y, g:i a" }} IST{% endif %}</p></section>
 <div class="layout board"><section><h2>Matches in {{ m.city }}</h2>
 {% for j in jobs %}<article class="card item"><h3><a href="{{ j.url }}" rel="noopener" target="_blank">{{ j.title }} ↗</a></h3><p>{{ j.company|capfirst }} · {{ j.location }} · {{ j.date }}</p>
