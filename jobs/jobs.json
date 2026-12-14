@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-13T13:50:16.368559+00:00",
+  "time": "2026-12-14T07:51:01.153956+00:00",
   "sources": 30,
   "failed": [],
   "jobs": [
@@ -13,9 +13,16 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8358790?gh_jid=8358790",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273717?gh_jid=8273717",
       "date": "2026-12-09",
-      "location": "Bangalore, India"
+      "location": "Bangalore"
+    },
+    {
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
+      "date": "2026-12-09",
+      "location": "Bangalore"
     },
     {
       "company": "rubrik",
@@ -34,20 +41,6 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834",
-      "date": "2026-12-09",
-      "location": "Bangalore"
-    },
-    {
-      "company": "rubrik",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
-      "date": "2026-12-09",
-      "location": "Bangalore"
-    },
-    {
-      "company": "rubrik",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
       "url": "https://www.rubrik.com/company/careers/departments/job.8273808?gh_jid=8273808",
       "date": "2026-12-09",
       "location": "Bangalore, India"
@@ -55,7 +48,14 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273717?gh_jid=8273717",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8358790?gh_jid=8358790",
+      "date": "2026-12-09",
+      "location": "Bangalore, India"
+    },
+    {
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834",
       "date": "2026-12-09",
       "location": "Bangalore"
     },
@@ -148,13 +148,6 @@
       "title": "Senior Data Scientist \u2013 AI, Data Engineering & Intelligent Automation",
       "url": "https://jobs.smartrecruiters.com/BoschGroup/744000155167930",
       "date": "2026-10-13",
-      "location": "bangalore"
-    },
-    {
-      "company": "BoschGroup",
-      "title": "Team Lead - Application development (Web, AI & ML)",
-      "url": "https://jobs.smartrecruiters.com/BoschGroup/744000153675215",
-      "date": "2026-10-06",
       "location": "bangalore"
     }
   ]
