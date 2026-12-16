@@ -1,28 +1,21 @@
 {
-  "time": "2026-12-15T10:04:10.339351+00:00",
+  "time": "2026-12-16T05:55:25.304505+00:00",
   "sources": 30,
   "failed": [],
   "jobs": [
     {
-      "company": "rubrik",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273808?gh_jid=8273808",
-      "date": "2026-12-14",
-      "location": "Bangalore, India"
+      "company": "okta",
+      "title": "Senior Product Designer, AI",
+      "url": "https://www.okta.com/company/careers/job-listing/?gh_jid=8468181",
+      "date": "2026-12-15",
+      "location": "Bengaluru"
     },
     {
-      "company": "rubrik",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8318071?gh_jid=8318071",
-      "date": "2026-12-14",
-      "location": "Bengaluru, India"
-    },
-    {
-      "company": "rubrik",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8318044?gh_jid=8318044",
-      "date": "2026-12-14",
-      "location": "Bengaluru, India"
+      "company": "toast",
+      "title": "Staff Software Engineer, Applied AI",
+      "url": "https://careers.toasttab.com/jobs?gh_jid=8345739",
+      "date": "2026-12-15",
+      "location": "Bengaluru, Karnataka, India"
     },
     {
       "company": "rubrik",
@@ -34,9 +27,9 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273808?gh_jid=8273808",
       "date": "2026-12-14",
-      "location": "Bangalore"
+      "location": "Bangalore, India"
     },
     {
       "company": "rubrik",
@@ -48,9 +41,30 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
+      "date": "2026-12-14",
+      "location": "Bangalore"
+    },
+    {
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8318071?gh_jid=8318071",
+      "date": "2026-12-14",
+      "location": "Bengaluru, India"
+    },
+    {
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
       "url": "https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834",
       "date": "2026-12-14",
       "location": "Bangalore"
+    },
+    {
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8318044?gh_jid=8318044",
+      "date": "2026-12-14",
+      "location": "Bengaluru, India"
     },
     {
       "company": "zscaler",
@@ -121,13 +135,6 @@
       "url": "https://jobs.smartrecruiters.com/BoschGroup/744000162671589",
       "date": "2026-11-20",
       "location": "bangalore"
-    },
-    {
-      "company": "toast",
-      "title": "Staff Software Engineer, Applied AI",
-      "url": "https://careers.toasttab.com/jobs?gh_jid=8345739",
-      "date": "2026-11-06",
-      "location": "Bengaluru, Karnataka, India"
     },
     {
       "company": "BoschGroup",
