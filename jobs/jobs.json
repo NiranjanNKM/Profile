@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-16T17:11:44.260407+00:00",
+  "time": "2026-12-17T00:02:09.867103+00:00",
   "sources": 30,
   "failed": [],
   "jobs": [
@@ -20,13 +20,6 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8318044?gh_jid=8318044",
-      "date": "2026-12-14",
-      "location": "Bengaluru, India"
-    },
-    {
-      "company": "rubrik",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
       "url": "https://www.rubrik.com/company/careers/departments/job.8318071?gh_jid=8318071",
       "date": "2026-12-14",
       "location": "Bengaluru, India"
@@ -41,14 +34,14 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273717?gh_jid=8273717",
       "date": "2026-12-14",
       "location": "Bangalore"
     },
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273717?gh_jid=8273717",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
       "date": "2026-12-14",
       "location": "Bangalore"
     },
@@ -65,6 +58,13 @@
       "url": "https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834",
       "date": "2026-12-14",
       "location": "Bangalore"
+    },
+    {
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8318044?gh_jid=8318044",
+      "date": "2026-12-14",
+      "location": "Bengaluru, India"
     },
     {
       "company": "zscaler",
