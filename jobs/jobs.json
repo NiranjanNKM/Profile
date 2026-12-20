@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-20T17:18:30.947885+00:00",
+  "time": "2026-12-20T21:34:08.556871+00:00",
   "sources": 30,
   "failed": [],
   "jobs": [
@@ -27,9 +27,16 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273808?gh_jid=8273808",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273717?gh_jid=8273717",
       "date": "2026-12-14",
-      "location": "Bangalore, India"
+      "location": "Bangalore"
+    },
+    {
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
+      "date": "2026-12-14",
+      "location": "Bangalore"
     },
     {
       "company": "rubrik",
@@ -48,9 +55,9 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8318044?gh_jid=8318044",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273808?gh_jid=8273808",
       "date": "2026-12-14",
-      "location": "Bengaluru, India"
+      "location": "Bangalore, India"
     },
     {
       "company": "rubrik",
@@ -62,16 +69,9 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8318044?gh_jid=8318044",
       "date": "2026-12-14",
-      "location": "Bangalore"
-    },
-    {
-      "company": "rubrik",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273717?gh_jid=8273717",
-      "date": "2026-12-14",
-      "location": "Bangalore"
+      "location": "Bengaluru, India"
     },
     {
       "company": "zscaler",
