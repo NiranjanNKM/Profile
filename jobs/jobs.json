@@ -1,35 +1,21 @@
 {
-  "time": "2026-12-23T05:57:26.536532+00:00",
+  "time": "2026-12-23T13:44:20.560664+00:00",
   "sources": 30,
   "failed": [],
   "jobs": [
+    {
+      "company": "inmobi",
+      "title": "Applied Scientist III",
+      "url": "https://job-boards.greenhouse.io/inmobi/jobs/8156285",
+      "date": "2026-12-23",
+      "location": "Bangalore"
+    },
     {
       "company": "mongodb",
       "title": "Staff Forward Deployed AI Engineer",
       "url": "https://www.mongodb.com/careers/job/?gh_jid=8304154",
       "date": "2026-12-22",
       "location": "Bengaluru"
-    },
-    {
-      "company": "BoschGroup",
-      "title": "Senior Data Engineer - AI",
-      "url": "https://jobs.smartrecruiters.com/BoschGroup/744000168172274",
-      "date": "2026-12-21",
-      "location": "bengaluru"
-    },
-    {
-      "company": "rubrik",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834",
-      "date": "2026-12-14",
-      "location": "Bangalore"
-    },
-    {
-      "company": "rubrik",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8358790?gh_jid=8358790",
-      "date": "2026-12-14",
-      "location": "Bangalore, India"
     },
     {
       "company": "rubrik",
@@ -41,9 +27,16 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8318044?gh_jid=8318044",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273808?gh_jid=8273808",
       "date": "2026-12-14",
-      "location": "Bengaluru, India"
+      "location": "Bangalore, India"
+    },
+    {
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834",
+      "date": "2026-12-14",
+      "location": "Bangalore"
     },
     {
       "company": "rubrik",
@@ -62,9 +55,16 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273808?gh_jid=8273808",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8358790?gh_jid=8358790",
       "date": "2026-12-14",
       "location": "Bangalore, India"
+    },
+    {
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8318044?gh_jid=8318044",
+      "date": "2026-12-14",
+      "location": "Bengaluru, India"
     },
     {
       "company": "zscaler",
@@ -96,20 +96,6 @@
     },
     {
       "company": "BoschGroup",
-      "title": "Senior Hyper Automation (RPA, AI, ML) Developer/Engineer",
-      "url": "https://jobs.smartrecruiters.com/BoschGroup/744000164729109",
-      "date": "2026-12-02",
-      "location": "bangalore"
-    },
-    {
-      "company": "inmobi",
-      "title": "Applied Scientist III",
-      "url": "https://job-boards.greenhouse.io/inmobi/jobs/8156285",
-      "date": "2026-12-01",
-      "location": "Bangalore"
-    },
-    {
-      "company": "BoschGroup",
       "title": "Senior Machine learning Engineer",
       "url": "https://jobs.smartrecruiters.com/BoschGroup/744000163145558",
       "date": "2026-11-23",
@@ -126,13 +112,6 @@
       "company": "BoschGroup",
       "title": "Senior Data Scientist \u2013 AI, Data Engineering & Intelligent Automation",
       "url": "https://jobs.smartrecruiters.com/BoschGroup/744000155824479",
-      "date": "2026-10-15",
-      "location": "bangalore"
-    },
-    {
-      "company": "BoschGroup",
-      "title": "Senior Data Scientist \u2013 AI, Data Engineering & Intelligent Automation",
-      "url": "https://jobs.smartrecruiters.com/BoschGroup/744000155823818",
       "date": "2026-10-15",
       "location": "bangalore"
     }
