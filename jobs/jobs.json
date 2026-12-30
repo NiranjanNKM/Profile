@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-30T14:27:22.658704+00:00",
+  "time": "2026-12-30T23:36:54.915671+00:00",
   "sources": 30,
   "failed": [],
   "jobs": [
@@ -27,20 +27,6 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
-      "date": "2026-12-14",
-      "location": "Bangalore"
-    },
-    {
-      "company": "rubrik",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8358790?gh_jid=8358790",
-      "date": "2026-12-14",
-      "location": "Bangalore, India"
-    },
-    {
-      "company": "rubrik",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
       "url": "https://www.rubrik.com/company/careers/departments/job.8318071?gh_jid=8318071",
       "date": "2026-12-14",
       "location": "Bengaluru, India"
@@ -55,9 +41,23 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
+      "date": "2026-12-14",
+      "location": "Bangalore"
+    },
+    {
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
       "url": "https://www.rubrik.com/company/careers/departments/job.8273717?gh_jid=8273717",
       "date": "2026-12-14",
       "location": "Bangalore"
+    },
+    {
+      "company": "rubrik",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8273808?gh_jid=8273808",
+      "date": "2026-12-14",
+      "location": "Bangalore, India"
     },
     {
       "company": "rubrik",
@@ -69,7 +69,7 @@
     {
       "company": "rubrik",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "url": "https://www.rubrik.com/company/careers/departments/job.8273808?gh_jid=8273808",
+      "url": "https://www.rubrik.com/company/careers/departments/job.8358790?gh_jid=8358790",
       "date": "2026-12-14",
       "location": "Bangalore, India"
     },
